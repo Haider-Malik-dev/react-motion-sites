@@ -1,0 +1,141 @@
+body {
+  background: #f3f5f6;
+  color: #000;
+  font: 400 1.125rem/1.5 "Archivo Variable", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 4px solid #000;
+  outline-offset: 3px;
+}
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 9vh, 6rem) clamp(1rem, 4vw, 3.5rem) clamp(2rem, 5vh, 3.5rem);
+}
+
+h1 {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+  font-weight: 640;
+  font-stretch: 88%;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--back);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.panel:focus-visible {
+  z-index: 1;
+  outline-offset: -8px;
+  outline-color: var(--ink);
+}
+
+.picture {
+  height: clamp(16rem, 27vw, 30rem);
+  overflow: hidden;
+}
+
+.picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hung {
+  fill: #f7a8c0;
+  font-family: "Anybody Variable", sans-serif;
+  font-size: 172px;
+  font-weight: 900;
+  font-stretch: 110%;
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 1.4rem clamp(1rem, 4vw, 3.5rem) 2.6rem;
+}
+
+.words span:last-child {
+  max-width: 30rem;
+  margin-top: 0.5rem;
+}
+
+.words strong {
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 1;
+}
+
+.panel:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.skerry-line strong {
+  font-family: "Familjen Grotesk Variable", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.cone-nine strong {
+  font-family: "Young Serif", serif;
+  font-weight: 400;
+}
+
+.loose-strings strong {
+  font-family: "Anybody Variable", sans-serif;
+  font-weight: 900;
+  font-stretch: 118%;
+}
+
+.dry-bunting strong {
+  font-family: "Gabarito Variable", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.dry-bunting .words {
+  background: #2c7a4f;
+  color: #fff;
+}
+
+footer {
+  padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 3.5rem;
+}
+
+footer p {
+  max-width: 40rem;
+}
+
+@media (max-width: 799px) {
+  header,
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .picture {
+    height: 62vw;
+  }
+}
