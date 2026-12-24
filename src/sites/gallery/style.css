@@ -188,6 +188,59 @@ h1 {
   }
 }
 
+@media (min-width: 900px) and (min-height: 540px) and (max-height: 700px) {
+  .words {
+    gap: 1.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .words p {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+}
+
+/* A narrow window has no room for the buttons beside the text, so they go under it. */
+@media (min-width: 900px) and (max-width: 1099px) and (min-height: 540px) {
+  .film {
+    height: min(var(--room) / 1.5, 100cqh - 8.8rem);
+  }
+
+  .words {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0.6rem;
+    padding-block: 0.6rem;
+  }
+
+  .words p {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+}
+
+/* A laptop with a lot of browser around the page: one line of heading, so the recording gets the height. */
+@media (min-width: 1200px) and (min-height: 540px) and (max-height: 700px) {
+  header {
+    grid-template-columns: auto minmax(0, 38rem);
+    justify-content: space-between;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 0.8rem;
+    font-size: 1rem;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 1.95rem;
+    white-space: nowrap;
+  }
+
+  .film {
+    height: min(var(--room) / 1.5, 100cqh - 5.1rem);
+  }
+}
+
 @keyframes rise {
   from {
     translate: 0 101%;
