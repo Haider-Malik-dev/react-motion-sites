@@ -1,13 +1,20 @@
-/** Small versions of the four sites, drawn from the same code the sites use. `t` runs from 0 to 1. */
+/** Small versions of the sites, drawn from the same code the sites use. `t` runs from 0 to 1. */
 
 import type { ComponentType } from "react";
 import { bend, CONES, conePath, inkColour, kilnColour, melt, potColour, potScale } from "../cone-nine/heat";
 import { GLAZE, PROFILE } from "../cone-nine/Pot";
 import { canopy, crowd, isDry, panels } from "../dry-bunting/umbrella";
+import { FlatGear } from "../norrvik/FlatGear";
 import { ISLANDS, outline } from "../skerry-line/islands";
 import { positionAt, ROUTE_PATH } from "../skerry-line/route";
 
 type Vignette = ComponentType<{ t: number }>;
+
+export const Gear: Vignette = ({ t }) => (
+  <svg viewBox="-2.4 -1.62 4.8 1.5" preserveAspectRatio="xMidYMid slice">
+    <FlatGear ratio={50} motor={Math.PI * (0.95 - t * 0.9)} />
+  </svg>
+);
 
 const COAST = ISLANDS.map((i) => ({ id: i.seed, shallow: outline(i, i.r * 0.2 + 34), land: outline(i) }));
 

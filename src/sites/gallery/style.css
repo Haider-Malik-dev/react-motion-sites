@@ -62,6 +62,14 @@ main {
   height: 100%;
 }
 
+.norrvik {
+  grid-column: 1 / -1;
+}
+
+.norrvik .picture {
+  height: clamp(16rem, 34vw, 40rem);
+}
+
 .hung {
   fill: #f7a8c0;
   font-family: "Anybody Variable", sans-serif;
@@ -92,6 +100,13 @@ main {
   text-decoration: underline;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.12em;
+}
+
+.norrvik strong {
+  font-family: "Mona Sans Variable", sans-serif;
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.032em;
 }
 
 .skerry-line strong {
@@ -135,7 +150,8 @@ footer p {
     grid-template-columns: 1fr;
   }
 
-  .picture {
+  .picture,
+  .norrvik .picture {
     height: 62vw;
   }
 }

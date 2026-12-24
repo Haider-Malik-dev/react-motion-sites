@@ -2,7 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { type ComponentType, type CSSProperties, type PointerEvent, useRef, useState } from "react";
 import { REDUCED_MOTION } from "../../shared/useMedia";
-import { Ferry, inkColour, Kiln, kilnAt, kilnColour, Letters, Umbrella } from "./vignettes";
+import { Ferry, Gear, inkColour, Kiln, kilnAt, kilnColour, Letters, Umbrella } from "./vignettes";
 
 gsap.registerPlugin(useGSAP);
 
@@ -19,6 +19,15 @@ type Site = {
 const fixed = (back: string, ink: string) => () => ({ back, ink });
 
 const SITES: Site[] = [
+  {
+    slug: "norrvik",
+    name: "Norrvik",
+    what: "Gears for robot joints",
+    move: "Scrolling takes a gear apart in 3D, goes in close on its teeth and ends inside a robot arm.",
+    Picture: Gear,
+    start: 0.42,
+    colours: fixed("#dfe4e6", "#10171d"),
+  },
   {
     slug: "skerry-line",
     name: "Skerry Line",
@@ -113,11 +122,11 @@ export function App() {
   return (
     <>
       <header>
-        <h1>Four websites, each built around one movement</h1>
+        <h1>Five websites, each built around one movement</h1>
         <p>
-          Design and code by <a href="https://haider-malik-dev.github.io/">Malik Haider</a>, in React and
-          GSAP. The businesses are invented. The boat, the kiln, the strings and the rain are all drawn in
-          code.
+          Design and code by <a href="https://haider-malik-dev.github.io/">Malik Haider</a>, in React,
+          GSAP and Three.js. The businesses are invented. The gear, the boat, the kiln, the strings and the rain
+          are all drawn in code.
         </p>
       </header>
       <main>
@@ -128,7 +137,7 @@ export function App() {
       <footer>
         <p>
           The <a href="https://github.com/Haider-Malik-dev/react-motion-sites">source is on GitHub</a>. All
-          four sites work from the keyboard and hold still if your device asks for less motion.
+          five sites work from the keyboard and hold still if your device asks for less motion.
         </p>
       </footer>
     </>
