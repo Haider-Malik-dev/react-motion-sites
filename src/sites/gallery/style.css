@@ -56,17 +56,20 @@ main {
   overflow: hidden;
 }
 
-.picture svg {
+.picture > svg,
+.picture canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.norrvik {
+.norrvik,
+.pellam {
   grid-column: 1 / -1;
 }
 
-.norrvik .picture {
+.norrvik .picture,
+.pellam .picture {
   height: clamp(16rem, 34vw, 40rem);
 }
 
@@ -107,6 +110,45 @@ main {
   font-weight: 640;
   font-stretch: 114%;
   letter-spacing: -0.032em;
+}
+
+.pinfold {
+  --wine: #5a1220;
+}
+
+.pinfold .picture {
+  padding: 2.4rem 0 0.6rem;
+}
+
+.pinfold strong {
+  font-family: "Besley Variable", serif;
+  font-weight: 860;
+  letter-spacing: -0.028em;
+}
+
+.swayne {
+  --storm: #1f403b;
+  --gold: #e3a41c;
+}
+
+.bare {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  stroke-dasharray: 2.4 2;
+}
+
+.swayne strong {
+  font-family: "Big Shoulders Variable", Impact, sans-serif;
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.pellam strong {
+  font-family: "National Park Variable", sans-serif;
+  font-weight: 720;
+  letter-spacing: -0.022em;
 }
 
 .skerry-line strong {
@@ -151,7 +193,8 @@ footer p {
   }
 
   .picture,
-  .norrvik .picture {
+  .norrvik .picture,
+  .pellam .picture {
     height: 62vw;
   }
 }

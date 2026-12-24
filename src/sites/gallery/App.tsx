@@ -2,7 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { type ComponentType, type CSSProperties, type PointerEvent, useRef, useState } from "react";
 import { REDUCED_MOTION } from "../../shared/useMedia";
-import { Ferry, Gear, inkColour, Kiln, kilnAt, kilnColour, Letters, Umbrella } from "./vignettes";
+import { Ferry, Gear, Harbour, inkColour, Kiln, kilnAt, kilnColour, Letters, Padlock, Towers, Umbrella } from "./vignettes";
 
 gsap.registerPlugin(useGSAP);
 
@@ -27,6 +27,33 @@ const SITES: Site[] = [
     Picture: Gear,
     start: 0.42,
     colours: fixed("#dfe4e6", "#10171d"),
+  },
+  {
+    slug: "pinfold",
+    name: "Pinfold",
+    what: "Brass padlocks",
+    move: "Scrolling takes the front off a padlock and slides the key in. Then you cut a key for a new one.",
+    Picture: Padlock,
+    start: 0.3,
+    colours: fixed("#f3b6c4", "#4f0f1d"),
+  },
+  {
+    slug: "swayne",
+    name: "Swayne",
+    what: "Tuned mass dampers",
+    move: "Scrolling climbs a tower in a storm, up to the 400 tonne ball that steadies it. Then you tune the ball.",
+    Picture: Towers,
+    start: 0.14,
+    colours: fixed("#cfe0d4", "#14211f"),
+  },
+  {
+    slug: "pellam",
+    name: "Pellam",
+    what: "A camera lens",
+    move: "Scrolling follows light through six pieces of glass. Then you focus on a harbour at night and keep the picture.",
+    Picture: Harbour,
+    start: 0.11,
+    colours: fixed("#160d22", "#ffffff"),
   },
   {
     slug: "skerry-line",
@@ -122,11 +149,11 @@ export function App() {
   return (
     <>
       <header>
-        <h1>Five websites, each built around one movement</h1>
+        <h1>Eight websites, each built around one movement</h1>
         <p>
           Design and code by <a href="https://haider-malik-dev.github.io/">Malik Haider</a>, in React,
-          GSAP and Three.js. The businesses are invented. The gear, the boat, the kiln, the strings and the rain
-          are all drawn in code.
+          GSAP and Three.js. The businesses are invented. The gear, the lock, the tower, the harbour and the
+          rain are all drawn in code.
         </p>
       </header>
       <main>
@@ -137,7 +164,7 @@ export function App() {
       <footer>
         <p>
           The <a href="https://github.com/Haider-Malik-dev/react-motion-sites">source is on GitHub</a>. All
-          five sites work from the keyboard and hold still if your device asks for less motion.
+          eight sites work from the keyboard and hold still if your device asks for less motion.
         </p>
       </footer>
     </>

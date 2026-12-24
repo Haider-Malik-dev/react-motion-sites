@@ -15,6 +15,9 @@ export default defineConfig({
       input: {
         gallery: page("index.html"),
         norrvik: page("norrvik/index.html"),
+        pellam: page("pellam/index.html"),
+        swayne: page("swayne/index.html"),
+        pinfold: page("pinfold/index.html"),
         "skerry-line": page("skerry-line/index.html"),
         "cone-nine": page("cone-nine/index.html"),
         "loose-strings": page("loose-strings/index.html"),
