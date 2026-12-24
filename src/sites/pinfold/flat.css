@@ -1,0 +1,40 @@
+.flat-lock path,
+.flat-key path {
+  stroke-linejoin: round;
+}
+
+.flat-lock .body {
+  fill: #7a1830;
+}
+
+.flat-lock .plug {
+  fill: #f4b92f;
+}
+
+.flat-lock .hole {
+  fill: #c98c14;
+}
+
+.flat-lock .driver {
+  fill: #c9ced6;
+}
+
+.flat-lock .spring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.03;
+}
+
+.flat-lock .shackle {
+  stroke: #8f97a3;
+  stroke-width: 0.7;
+}
+
+.key {
+  fill: #e9e4da;
+}
+
+.flat-lock .key {
+  stroke: var(--wine);
+  stroke-width: 0.03;
+}
