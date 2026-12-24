@@ -1,0 +1,37 @@
+.flat-tower path {
+  fill: none;
+}
+
+.flat-tower .walls {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.flat-tower .floor {
+  stroke: #9fb9ad;
+  stroke-width: 0.6;
+}
+
+.flat-tower .room {
+  fill: var(--storm);
+}
+
+.flat-tower .cable {
+  stroke: #fff;
+  stroke-width: 0.9;
+}
+
+.flat-tower .ball {
+  fill: var(--gold);
+}
+
+.flat-tower .brace {
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+.flat-tower .ground {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
