@@ -1,0 +1,830 @@
+:root {
+  --plate: #dfe4e6;
+  --ink: #10171d;
+  --quiet: #434e57;
+  /* Engineer's blue, the dye that shows machinists where gear teeth touch. */
+  --dye: #1b3fb8;
+  --edge: clamp(1.1rem, 4vw, 4.5rem);
+}
+
+html {
+  /* Everything grows a little on large screens. */
+  font-size: clamp(100%, 0.5vw + 8.8px, 150%);
+}
+
+body {
+  background: var(--plate);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 "Mona Sans Variable", system-ui, sans-serif;
+}
+
+h1,
+h2,
+.wordmark {
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.032em;
+}
+
+h1 {
+  font-size: clamp(2.7rem, min(6.1vw, 11.5vh), 7.4rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(2rem, min(3.7vw, 7.4vh), 4.4rem);
+  line-height: 1.02;
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.07em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 560;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--dye);
+}
+
+.button.small {
+  padding: 0.6rem 1rem;
+}
+
+.plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.07em;
+  cursor: pointer;
+}
+
+.plain:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+/* Header */
+
+.top {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--edge);
+  pointer-events: none;
+}
+
+.top a {
+  pointer-events: auto;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
+}
+
+.top a:not(.button) {
+  text-decoration: none;
+}
+
+.top nav a:not(.button):hover {
+  text-decoration: underline;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.wordmark svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.on-dye {
+  color: #fff;
+}
+
+.top.past {
+  background: #eef1f2;
+  box-shadow: 0 1px 0 #c3cbd0;
+}
+
+.on-dye .button {
+  background: #fff;
+  color: var(--dye);
+}
+
+/* The story: a stage that stays put while the sections pass */
+
+.story {
+  position: relative;
+}
+
+/* As tall as the story, so what sticks inside it lets go when the story ends. */
+.track {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage,
+.page-back {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage > *,
+.flood {
+  position: absolute;
+  inset: 0;
+}
+
+.flood {
+  visibility: hidden;
+  background: var(--dye);
+}
+
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.flat {
+  inset: 14% 4% 8% 46%;
+  width: 50%;
+  height: 78%;
+}
+
+.story section {
+  position: relative;
+  z-index: 1;
+  height: 175vh;
+  height: 175svh;
+  pointer-events: none;
+}
+
+#start {
+  height: 125vh;
+  height: 125svh;
+}
+
+#teeth {
+  height: 215vh;
+  height: 215svh;
+}
+
+.text {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  width: min(43vw, 45rem);
+  height: 100vh;
+  height: 100svh;
+  padding: 5.5rem 0 3rem var(--edge);
+}
+
+.text > * {
+  max-width: 33rem;
+  pointer-events: auto;
+}
+
+.text > h1,
+.text > h2 {
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Room for the tails of letters inside the mask that reveals each line. */
+.line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.8rem;
+}
+
+#arm,
+#size {
+  color: #fff;
+}
+
+#size .button {
+  background: #fff;
+  color: var(--dye);
+}
+
+#size .button:hover {
+  background: #dbe3ff;
+}
+
+#size,
+#size .text {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+#size .text {
+  position: static;
+}
+
+/* Labels drawn over the 3D scene */
+
+.part,
+.figure {
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.part span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 0 2.6rem 0.6rem;
+  border-left: 1.5px solid currentColor;
+  color: var(--quiet);
+  line-height: 1;
+}
+
+.part span::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.part.current span {
+  color: var(--dye);
+  font-weight: 680;
+}
+
+/* Drawn 200 units wide and scaled to the loupe, with an edge that stays the same weight. */
+.rim {
+  inset: -100px auto auto -100px;
+  width: 200px;
+  height: 200px;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rim circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.dimensions {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dimensions path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+}
+
+.figure span {
+  position: absolute;
+  padding: 0.1rem 0.5rem;
+  background: var(--dye);
+  color: #fff;
+  font-weight: 620;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.figure.above span {
+  transform: translate(-50%, -130%);
+}
+
+.figure.below span {
+  transform: translate(-50%, 20%);
+}
+
+.controls {
+  z-index: 3;
+}
+
+.controls div {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: 100vh;
+  height: 100svh;
+  padding: 1.4rem var(--edge);
+}
+
+.motor {
+  pointer-events: auto;
+  padding: 0.55rem 0.95rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: var(--plate);
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.motor.on-dye {
+  background: var(--dye);
+}
+
+.motor[hidden] {
+  visibility: hidden;
+}
+
+.motor:hover {
+  text-decoration: underline;
+}
+
+/* Ratio picker */
+
+.ratios legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.45rem;
+}
+
+.ratios div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+}
+
+.ratios label {
+  position: relative;
+  cursor: pointer;
+}
+
+.ratios label + label {
+  border-left: 1.5px solid currentColor;
+}
+
+.ratios input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ratios span {
+  display: block;
+  padding: 0.6rem 0;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ratios label:hover span {
+  text-decoration: underline;
+}
+
+.ratios input:checked + span {
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+#size .ratios input:checked + span {
+  background: #fff;
+  color: var(--dye);
+}
+
+.ratios input:focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.ratios input:checked:focus-visible + span {
+  outline-color: var(--ink);
+}
+
+#size .ratios input:checked:focus-visible + span {
+  outline-color: #fff;
+}
+
+.turns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.turns dd {
+  font-size: 1.5rem;
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+/* Sizing tool */
+
+.sizer {
+  display: grid;
+  gap: clamp(0.7rem, 1.9vh, 1.25rem);
+}
+
+.text > .sizer {
+  max-width: 31rem;
+}
+
+#size .text {
+  gap: clamp(1rem, 2.6vh, 1.8rem);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr 4.4rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.field output {
+  white-space: nowrap;
+  order: 1;
+  text-align: right;
+  font-weight: 620;
+}
+
+.field input {
+  width: 100%;
+  height: 1.7rem;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(#fff, #fff) no-repeat 0 50% / calc(var(--part) * 100%) 4px,
+    linear-gradient(#7f95e4, #7f95e4) no-repeat 0 50% / 100% 4px;
+  cursor: pointer;
+}
+
+.field input::-webkit-slider-thumb {
+  width: 1.4rem;
+  height: 1.4rem;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: grab;
+}
+
+.field input::-moz-range-thumb {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: grab;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem 1rem;
+}
+
+.results dt {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.results dd {
+  font-size: 1.3rem;
+  font-weight: 620;
+  line-height: 1.25;
+}
+
+.results .main {
+  grid-column: 1 / -1;
+}
+
+.results .main dd {
+  font-size: clamp(2.4rem, 6vh, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.advice {
+  min-height: 3.1em;
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.small-print {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Ratios */
+
+.range,
+.limits {
+  position: relative;
+  padding: clamp(5.5rem, 14vh, 9rem) var(--edge);
+}
+
+.range {
+  background: #eef1f2;
+}
+
+.range .lead,
+.limits .lead {
+  margin-top: 1.4rem;
+}
+
+.range ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vh, 4rem) clamp(1.2rem, 2.6vw, 2.6rem);
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.range li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.range svg {
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+/* Keeps a focused button clear of the menu. */
+.range button,
+footer a {
+  scroll-margin-block: 6rem;
+}
+
+.range h3 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ring {
+  fill: #a3afb6;
+}
+
+.cup {
+  fill: var(--ink);
+}
+
+.touching {
+  fill: var(--dye);
+}
+
+.chosen h3 {
+  color: var(--dye);
+}
+
+/* Limits */
+
+.limits {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 clamp(2rem, 6vw, 6rem);
+}
+
+.limits h2,
+.limits .lead {
+  grid-column: 1;
+}
+
+.limits .lead {
+  align-self: start;
+}
+
+.reasons {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  gap: 2.4rem;
+}
+
+.reasons p {
+  max-width: 36rem;
+  margin-top: 0.4rem;
+}
+
+footer {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 9vh, 6rem) var(--edge) 3rem;
+  background: var(--dye);
+  color: #fff;
+}
+
+footer .wordmark {
+  gap: 0.22em;
+  font-size: clamp(3.2rem, 13vw, 13rem);
+}
+
+footer p {
+  max-width: 42rem;
+}
+
+/* Phones: the drive sits above the text, and the text slides away under it */
+
+@media (max-width: 899px) and (max-aspect-ratio: 5/4) {
+  .top nav a:not(.button) {
+    display: none;
+  }
+
+  .tracks .track:last-child {
+    z-index: 2;
+  }
+
+  .stage {
+    height: 47vh;
+    height: 47svh;
+    background: var(--plate);
+  }
+
+  .flat {
+    inset: 18% 5% 4%;
+    width: 90%;
+    height: 78%;
+  }
+
+  .text {
+    top: 47vh;
+    top: 47svh;
+    align-content: start;
+    gap: 1rem;
+    width: auto;
+    height: 53vh;
+    height: 53svh;
+    padding: 1.4rem var(--edge) 0;
+  }
+
+  .story section {
+    padding-top: 47vh;
+    padding-top: 47svh;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+  }
+
+  #size .text {
+    min-height: 0;
+    padding-bottom: 3rem;
+  }
+
+  .part span {
+    padding-bottom: 1.4rem;
+    font-size: 1rem;
+  }
+
+  .controls div {
+    height: 47vh;
+    height: 47svh;
+    padding-block: 0.5rem;
+  }
+
+  .motor {
+    padding: 0.4rem 0.7rem;
+  }
+
+  .range ul,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reasons {
+    grid-row: auto;
+    grid-column: 1;
+    margin-top: 2.5rem;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 899px) {
+  .range ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Short screens: the text scrolls instead of sticking, so none of it is out of reach */
+
+@media (max-height: 540px), (max-width: 899px) and (max-aspect-ratio: 5/4) and (max-height: 720px) {
+  .story section {
+    height: auto;
+    min-height: 175vh;
+    min-height: 175svh;
+  }
+
+  .text {
+    position: static;
+    height: auto;
+  }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 5/4) {
+  .text {
+    align-content: start;
+    gap: 1rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 4.8rem;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top a,
+  .motor,
+  .button {
+    transition: none;
+  }
+}

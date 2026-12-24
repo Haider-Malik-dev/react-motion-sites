@@ -9,9 +9,12 @@ export default defineConfig({
   base: "/react-motion-sites/",
   plugins: [react()],
   build: {
+    // Three.js is one large file. It loads on its own, after the page's text.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       input: {
         gallery: page("index.html"),
+        norrvik: page("norrvik/index.html"),
         "skerry-line": page("skerry-line/index.html"),
         "cone-nine": page("cone-nine/index.html"),
         "loose-strings": page("loose-strings/index.html"),
