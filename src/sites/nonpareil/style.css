@@ -1,0 +1,487 @@
+@import "../../shared/about.css";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font: 400 1.1875rem/1.35 "Grenze", Georgia, serif;
+  color: #fbf4e4;
+  background: #46121b;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+  height: 100dvh;
+  --about-back: #fbf4e4;
+  --about-ink: #46121b;
+  --about-veil: rgb(40 8 14 / 0.6);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 2.3vh, 1.5rem);
+  padding: clamp(1rem, 2.6vh, 1.6rem) 1.4rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a4525d transparent;
+}
+
+h1 {
+  font: 600 2.7rem/0.95 "Grenze Gotisch Variable", "Grenze", serif;
+}
+
+header p {
+  margin-top: 0.35rem;
+}
+
+fieldset,
+.patterns {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+h2 {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font: 600 1.1875rem/1.2 "Grenze", Georgia, serif;
+}
+
+.tools label {
+  display: grid;
+  padding: 0.42rem 0.8rem 0.5rem;
+  cursor: pointer;
+}
+
+.tools label:hover {
+  background: #5a1c27;
+}
+
+.tools label:has(:checked) {
+  background: #fbf4e4;
+  color: #46121b;
+}
+
+.tools label:has(:focus-visible) {
+  outline: 3px solid #f0a92b;
+  outline-offset: 2px;
+}
+
+.tools span {
+  font-size: 1.3125rem;
+  line-height: 1.15;
+}
+
+.tools small {
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.tools input,
+.inks input {
+  position: absolute;
+  opacity: 0;
+}
+
+.inks div {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.inks label {
+  position: relative;
+  height: 2.4rem;
+  cursor: pointer;
+  transition: transform 0.18s ease-out;
+}
+
+.inks label:has(:checked) {
+  transform: scaleY(1.32);
+  transform-origin: bottom;
+}
+
+.inks label:has(:focus-visible) {
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+button,
+.note a {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.patterns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.patterns h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0.1rem;
+}
+
+.patterns button,
+.finish button:not(.main),
+.about-open {
+  min-height: 2.2rem;
+  padding: 0;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #c9808a;
+  text-underline-offset: 0.22em;
+}
+
+.patterns button:hover,
+.finish button:not(.main):hover,
+.about-open:hover {
+  text-decoration-color: currentColor;
+}
+
+.finish {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.4rem;
+}
+
+.finish .main {
+  grid-column: 1 / -1;
+}
+
+.main,
+.note a,
+.about form button {
+  min-height: 3rem;
+  padding: 0.3rem 1.1rem 0.45rem;
+  background: #f0a92b;
+  color: #46121b;
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.main:hover,
+.note a:hover {
+  background: #ffc04f;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.line button {
+  display: block;
+  width: 100%;
+}
+
+.line img {
+  display: block;
+  width: 100%;
+  height: 3.4rem;
+  object-fit: cover;
+}
+
+aside > .about-open {
+  align-self: start;
+  margin-top: auto;
+}
+
+main {
+  position: relative;
+  overflow: hidden;
+  background: #d9e0d2;
+}
+
+main canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reach {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+  outline-offset: -6px;
+}
+
+.reach:focus-visible {
+  outline: 4px solid #fbf4e4;
+  box-shadow: inset 0 0 0 9px #46121b;
+}
+
+[data-tool="comb"] .reach {
+  cursor: none;
+}
+
+/* Nine teeth, 27 pixels apart. */
+.comb {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 12px;
+  height: 244px;
+  margin: -122px 0 0 -6px;
+  background:
+    radial-gradient(circle at 6px 13.5px, #fbf4e4 0 3.5px, #46121b 4px 5.5px, transparent 6px) 0 0.5px / 12px 27px repeat-y;
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 3px solid #fbf4e4;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #46121b,
+    inset 0 0 0 2px #46121b;
+  pointer-events: none;
+}
+
+.sheet {
+  display: none;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1.2rem;
+  border: 0;
+  background: none;
+  color: #fbf4e4;
+  perspective: 1800px;
+}
+
+.sheet[open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+}
+
+.sheet::backdrop {
+  background: #46121b;
+}
+
+.paper {
+  position: relative;
+  width: min(86vw, calc(64vh * var(--shape)));
+  transform-style: preserve-3d;
+  animation: turn 1.25s cubic-bezier(0.3, 0, 0.15, 1) both;
+}
+
+.paper img,
+.paper span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.paper img {
+  border: clamp(8px, 1.4vw, 18px) solid #fbf4e4;
+}
+
+.paper span {
+  background: #f3e8d0;
+  transform: rotateX(180deg);
+}
+
+@keyframes turn {
+  from {
+    transform: translateY(6vh) scale(1.24) rotateX(180deg);
+  }
+
+  35% {
+    transform: translateY(2vh) scale(1.2) rotateX(150deg);
+  }
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  text-align: center;
+}
+
+.note h2 {
+  flex-basis: 100%;
+  margin: 0;
+  font: 600 2.4rem/1 "Grenze Gotisch Variable", "Grenze", serif;
+}
+
+.note p {
+  flex-basis: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.note a {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.note button {
+  min-height: 3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 799px) {
+  .page {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  main {
+    order: -1;
+  }
+
+  aside {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1rem;
+    padding: 0.7rem 1rem 0.8rem;
+  }
+
+  aside header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  header p {
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .tools,
+  .inks,
+  .patterns,
+  .finish,
+  .line {
+    grid-column: 1 / -1;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tools legend,
+  .inks legend,
+  .patterns h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tools label {
+    padding: 0.3rem 0.4rem 0.45rem;
+    text-align: center;
+  }
+
+  .tools small {
+    display: none;
+  }
+
+  .patterns {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+
+  .finish {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .finish .main {
+    grid-column: auto;
+  }
+
+  aside > .about-open {
+    position: absolute;
+    top: 0.6rem;
+    right: 1rem;
+    padding: 0 0.7rem 0.1rem;
+    background: #46121b;
+  }
+
+  .line img {
+    height: 2.4rem;
+  }
+}
+
+/* A phone on its side keeps the column but not the explanations. */
+@media (min-width: 800px) and (max-height: 640px) {
+  .tools small,
+  header p,
+  .tools legend,
+  .inks legend {
+    display: none;
+  }
+
+  aside {
+    gap: 0.5rem;
+    padding-block: 0.7rem;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .tools label {
+    padding: 0.3rem 0.4rem 0.45rem;
+    text-align: center;
+  }
+
+  .inks label {
+    height: 2rem;
+  }
+
+  .main {
+    min-height: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper {
+    animation: none;
+  }
+
+  .inks label {
+    transition: none;
+  }
+}

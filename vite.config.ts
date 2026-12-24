@@ -14,6 +14,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         gallery: page("index.html"),
+        namesake: page("namesake/index.html"),
+        roost: page("roost/index.html"),
+        nonpareil: page("nonpareil/index.html"),
         norrvik: page("norrvik/index.html"),
         pellam: page("pellam/index.html"),
         swayne: page("swayne/index.html"),

@@ -1,0 +1,37 @@
+/* The notes on the sites that fill the screen. Each site sets the four colours. */
+.about {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--about-round, 0);
+  background: var(--about-back, #fff);
+  color: var(--about-ink, #111);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.about::backdrop {
+  background: var(--about-veil, rgb(0 0 0 / 0.45));
+}
+
+.about > div {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.4rem, 5vw, 2.4rem);
+}
+
+.about h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.about a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.about form {
+  margin-top: 0.4rem;
+}

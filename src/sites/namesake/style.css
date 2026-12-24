@@ -1,0 +1,314 @@
+@import "../../shared/about.css";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font: 400 1.0625rem/1.4 "Kalnia Variable", "Noto Naskh Arabic", Georgia, serif;
+}
+
+.page {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--ink);
+  transition:
+    background-color 0.9s ease,
+    color 0.5s ease;
+  --about-back: var(--ink);
+  --about-ink: var(--page);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flat {
+  position: absolute;
+  inset: 9% 0 auto;
+  width: 100%;
+  height: 54%;
+}
+
+header {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2.4rem);
+  pointer-events: none;
+}
+
+header > * {
+  pointer-events: auto;
+}
+
+h1 {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+h1 span:first-child {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+h1 span:last-child {
+  max-width: 15rem;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.about-open {
+  padding: 0.3rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.about form button {
+  padding: 0.6rem 1.3rem;
+  border-radius: 99px;
+  background: var(--about-ink);
+  color: var(--about-back);
+}
+
+.name {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 clamp(6.6rem, 15.5vh, 8.6rem);
+  text-align: center;
+}
+
+.name input {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.06em;
+  border: 0;
+  outline: 0;
+  background: none;
+  text-align: center;
+  font-size: min(25vh, calc(93vw / var(--ems)));
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  caret-color: currentColor;
+}
+
+.name input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.name input::selection {
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+.name:has(input:focus-visible) + .petals {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.petals {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 clamp(4.8rem, 11.5vh, 6.6rem);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 0.8rem;
+  background: var(--page);
+  transition: background-color 0.9s ease;
+}
+
+.others {
+  position: absolute;
+  z-index: 4;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(7rem, 12vw, 9rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0.2rem 1rem;
+  max-width: min(52vw, 42rem);
+}
+
+.others li {
+  display: flex;
+  align-items: center;
+}
+
+.others button {
+  min-height: 2rem;
+  padding: 0.2rem 0.25rem;
+}
+
+.others button:first-child {
+  font-variant-ligatures: none;
+}
+
+.others button:first-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.others button:last-child {
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+}
+
+.others svg {
+  width: 0.65rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.tools {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem clamp(1rem, 3vh, 1.8rem);
+}
+
+.tools button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 99px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  transition: background-color 0.9s ease;
+}
+
+.tools button:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--ink) 14%, var(--page));
+  transition-duration: 0.15s;
+}
+
+.tools .main,
+.tools .main:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.said {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 clamp(4.4rem, 10vh, 5.6rem);
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  margin: 0 auto;
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.said:empty {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  h1 span:last-child {
+    max-width: 12.5rem;
+  }
+
+  .name {
+    bottom: 9.8rem;
+  }
+
+  .petals {
+    bottom: 8.1rem;
+    font-size: min(1.0625rem, 4.1vw);
+    white-space: nowrap;
+  }
+
+  .said {
+    bottom: 8rem;
+    border-radius: 0.8rem;
+  }
+
+  .others {
+    top: 7.4rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+    justify-content: start;
+    gap: 0 0.7rem;
+  }
+}
+
+/* The smallest phones: two buttons to a row, so they never climb over the name. */
+@media (max-width: 379px) {
+  h1 span:last-child {
+    font-size: 0.9375rem;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .tools button {
+    padding: 0.4rem 0.3rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .name {
+    bottom: 5.4rem;
+  }
+
+  .petals {
+    bottom: 4rem;
+  }
+
+  .name input {
+    font-size: min(22vh, calc(60vw / var(--ems)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .petals,
+  .tools button {
+    transition: none;
+  }
+}
