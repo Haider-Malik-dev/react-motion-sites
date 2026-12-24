@@ -1,0 +1,354 @@
+:root {
+  --paper: #fbfcf8;
+  --shallow: #a5d2e6;
+  --shoal: #d8ecf3;
+  --land: #f1d98f;
+  --drying: #a9c088;
+  --magenta: #b0246f;
+  --ink: #17303b;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Familjen Grotesk Variable", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+.bar {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.35rem 0.8rem;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.bar a {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar a:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* The chart stays put while the panels scroll over it. */
+.voyage {
+  position: relative;
+}
+
+.view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.chart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  overflow: visible;
+}
+
+.sea-20 {
+  fill: var(--shoal);
+  stroke: #7fb0c6;
+  stroke-width: 1;
+}
+
+.sea-5 {
+  fill: var(--shallow);
+  stroke: #4f8aa5;
+  stroke-width: 1.2;
+}
+
+.drying {
+  fill: var(--drying);
+}
+
+.land {
+  fill: var(--land);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.soundings {
+  fill: #5d7884;
+  font-size: 17px;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+.names {
+  fill: var(--ink);
+  font-size: 40px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.rose {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 1.5;
+}
+
+.rose text {
+  fill: var(--magenta);
+  stroke: none;
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.rose path {
+  fill: var(--magenta);
+  fill-opacity: 0.25;
+}
+
+.course,
+.wake {
+  fill: none;
+  stroke: var(--magenta);
+}
+
+.course {
+  stroke-width: 3;
+  stroke-dasharray: 16 12;
+}
+
+.wake {
+  stroke-width: 7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.light {
+  fill: var(--magenta);
+}
+
+.hull {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.cabin {
+  fill: var(--ink);
+}
+
+.funnel {
+  fill: var(--magenta);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 6rem clamp(1rem, 4vw, 3rem);
+}
+
+.hero {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding-bottom: 9vh;
+}
+
+.hero h1 {
+  max-width: 9.5ch;
+  font-size: clamp(3.1rem, min(9.2vw, 16vh), 8.4rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.hero p {
+  max-width: 34ch;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+/* Boxed like the notes printed on a real chart. */
+.note {
+  max-width: 25rem;
+  padding: 1.5rem 1.6rem 1.7rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.note h2 {
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.when {
+  margin: 0.4rem 0 0.9rem;
+  color: var(--magenta);
+  font-weight: 600;
+}
+
+.timetable {
+  position: relative;
+  scroll-margin-top: 0;
+  padding: clamp(5rem, 12vh, 8rem) clamp(1rem, 4vw, 3rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.timetable h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.trip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.trip label span {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.trip select,
+.trip button {
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--paper);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.25rem;
+}
+
+.trip select {
+  min-width: 11rem;
+}
+
+.trip button {
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
+.trip button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.timetable :focus-visible {
+  outline-color: var(--land);
+}
+
+.next {
+  margin: 2rem 0 1rem;
+  color: var(--land);
+  font-size: 1.3rem;
+}
+
+table {
+  width: 100%;
+  max-width: 52rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  text-align: left;
+}
+
+th {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+td {
+  border-top: 1px solid rgb(251 252 248 / 0.35);
+  font-size: clamp(1.6rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+td:last-child {
+  padding-right: 0;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  white-space: nowrap;
+}
+
+.is-next td {
+  color: var(--land);
+}
+
+.small {
+  margin-top: 1.5rem;
+}
+
+footer {
+  position: relative;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+}
+
+@media (max-width: 799px) {
+  /* The boat sails in the top half, so the notes sit in the bottom half. */
+  .panel {
+    align-items: flex-end;
+    padding-bottom: 7vh;
+  }
+
+  .hero {
+    align-items: flex-start;
+  }
+
+  .note {
+    max-width: none;
+  }
+
+  .trip label,
+  .trip select {
+    flex: 1 1 8rem;
+    width: 100%;
+    min-width: 0;
+  }
+}
