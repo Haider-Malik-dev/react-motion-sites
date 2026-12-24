@@ -1,0 +1,370 @@
+:root {
+  --night: #0b3b36;
+  --pink: #f7a8c0;
+  --tomato: #f2542d;
+  --bulb: #ffe08a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--night);
+  color: #fff;
+  font: 420 1.125rem/1.5 "Anybody Variable", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bulb);
+  outline-offset: 4px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.title {
+  position: relative;
+  flex: 1;
+  display: grid;
+  min-height: 24rem;
+}
+
+.hang {
+  position: relative;
+  overflow: visible;
+  user-select: none;
+}
+
+.hang svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.string {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+}
+
+.letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: var(--size, 20vw);
+  font-weight: 900;
+  line-height: 0.74;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.letter:active {
+  cursor: grabbing;
+}
+
+/* Five letters and seven letters fill the same width by changing the width of the type itself. */
+.row-0 {
+  color: var(--pink);
+  font-stretch: 128%;
+}
+
+.row-1 {
+  color: var(--tomato);
+  font-stretch: 84%;
+}
+
+.shake,
+.button {
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--bulb);
+  border-radius: 99rem;
+  background: none;
+  color: var(--bulb);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shake {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3.5rem);
+  bottom: -4.6rem;
+}
+
+.shake:hover,
+.button:hover {
+  background: var(--bulb);
+  color: var(--night);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 1.75rem;
+}
+
+.intro p {
+  max-width: 33rem;
+}
+
+.button {
+  background: var(--bulb);
+  color: var(--night);
+}
+
+.button:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+.programme {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--pink);
+  color: var(--night);
+}
+
+.programme :focus-visible,
+.show:has(:focus-visible) {
+  outline-color: var(--night);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: grid;
+  place-items: end center;
+  height: 100svh;
+  background: var(--tomato);
+}
+
+.puppet {
+  width: 100%;
+  height: min(100%, 48rem);
+}
+
+.floor {
+  fill: var(--night);
+  fill-opacity: 0.35;
+}
+
+.wire {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+
+.bar {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.limb {
+  stroke-linecap: round;
+}
+
+.leg {
+  stroke: var(--night);
+}
+
+.arm {
+  stroke: var(--bulb);
+}
+
+.foot {
+  fill: var(--pink);
+}
+
+.torso path {
+  fill: var(--bulb);
+}
+
+.torso circle {
+  fill: var(--tomato);
+}
+
+.face {
+  fill: #fff3df;
+}
+
+.hat,
+.eye {
+  fill: var(--night);
+}
+
+.nose {
+  fill: var(--tomato);
+}
+
+.jaw {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2.5;
+}
+
+.list {
+  padding: clamp(3rem, 9vh, 6rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+.list h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.05;
+}
+
+fieldset + fieldset {
+  margin-top: 1.1rem;
+}
+
+legend {
+  padding: 0;
+  font-weight: 800;
+}
+
+.show {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+.show input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The chosen show stretches, the way a puppet does when its strings go tight. */
+.name {
+  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  font-stretch: 74%;
+  line-height: 1.15;
+  transition: font-stretch 0.35s ease-out;
+}
+
+.show:hover .name {
+  font-stretch: 88%;
+}
+
+.show:has(:checked) .name {
+  font-stretch: 118%;
+  font-weight: 900;
+}
+
+.show:has(:focus-visible) {
+  outline: 3px solid var(--night);
+  outline-offset: 2px;
+}
+
+.about {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 8.5rem;
+  margin-top: 2rem;
+  max-width: 34rem;
+}
+
+.gate {
+  padding: clamp(4rem, 14vh, 9rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+.gate h2 {
+  margin-bottom: 1.25rem;
+  color: var(--pink);
+  font-size: clamp(2.4rem, 7.4vw, 7rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.98;
+}
+
+.gate p {
+  max-width: 36rem;
+  font-size: 1.25rem;
+}
+
+footer {
+  padding: 2rem clamp(1rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 1099px) {
+  .title {
+    grid-template-rows: 1fr auto;
+  }
+
+  .shake {
+    position: static;
+    justify-self: start;
+    margin-left: clamp(1rem, 4vw, 3.5rem);
+  }
+}
+
+@media (max-width: 799px) {
+  .title {
+    min-height: 60svh;
+  }
+
+  .programme {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    z-index: 1;
+    height: 42svh;
+  }
+
+  .list {
+    padding-top: 2rem;
+  }
+
+  /* Keep the focused show out from under the puppet. */
+  .show input {
+    scroll-margin-top: 46svh;
+  }
+
+  .about {
+    min-height: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .name {
+    transition: none;
+  }
+
+  .letter {
+    cursor: default;
+  }
+}
