@@ -1,7 +1,5 @@
 body {
-  background: #f3f5f6;
-  color: #000;
-  font: 400 1.125rem/1.5 "Archivo Variable", system-ui, sans-serif;
+  font: 400 1.0625rem/1.45 "Archivo Variable", system-ui, sans-serif;
 }
 
 a {
@@ -10,191 +8,317 @@ a {
 }
 
 :focus-visible {
-  outline: 4px solid #000;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* The page wears the colours of whichever book is open. */
+.page {
+  --slide: 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--back);
+  color: var(--ink);
+  transition:
+    background-color 0.6s,
+    color 0.3s;
 }
 
 header {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
   align-items: end;
-  gap: 1.5rem clamp(2rem, 6vw, 6rem);
-  padding: clamp(2.5rem, 9vh, 6rem) clamp(1rem, 4vw, 3.5rem) clamp(2rem, 5vh, 3.5rem);
+  gap: 1rem 4rem;
+  padding: clamp(1.25rem, 3.6vh, 2.5rem) clamp(1rem, 2.2vw, 2.5rem);
 }
 
 h1 {
-  max-width: 15ch;
-  font-size: clamp(2.6rem, 6vw, 5.6rem);
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 3.9vw, 4.6rem);
   font-weight: 640;
   font-stretch: 88%;
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
 }
 
-main {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.book {
   background: var(--back);
   color: var(--ink);
-  text-decoration: none;
 }
 
-.panel:focus-visible {
-  z-index: 1;
-  outline-offset: -8px;
-  outline-color: var(--ink);
+.book h2 {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
-.picture {
-  height: clamp(16rem, 27vw, 30rem);
-  overflow: hidden;
+.book h2 button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.picture > svg,
-.picture canvas {
+.book.open h2 button {
+  cursor: default;
+}
+
+.book h2 button:focus-visible {
+  outline-offset: -6px;
+}
+
+.book h2 span {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film {
+  display: block;
+  min-height: 0;
+}
+
+.film video {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-.norrvik,
-.pellam {
-  grid-column: 1 / -1;
+.ways {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.norrvik .picture,
-.pellam .picture {
-  height: clamp(16rem, 34vw, 40rem);
+.go {
+  padding: 0.7rem 1.2rem 0.75rem;
+  background: var(--ink);
+  color: var(--back);
+  font-weight: 640;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.hung {
-  fill: #f7a8c0;
-  font-family: "Anybody Variable", sans-serif;
-  font-size: 172px;
-  font-weight: 900;
-  font-stretch: 110%;
-}
-
-.words {
-  display: grid;
-  flex: 1;
-  align-content: start;
-  gap: 0.15rem;
-  padding: 1.4rem clamp(1rem, 4vw, 3.5rem) 2.6rem;
-}
-
-.words span:last-child {
-  max-width: 30rem;
-  margin-top: 0.5rem;
-}
-
-.words strong {
-  font-size: clamp(2.2rem, 4.4vw, 4rem);
-  line-height: 1;
-}
-
-.panel:hover strong {
+.go:hover {
   text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 2px;
 }
 
-.norrvik strong {
+.hold {
+  min-width: 3.4rem;
+  padding: 0.7rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Side by side. Each book lies over the end of the one before, so moving it along uncovers what is inside. */
+@media (min-width: 900px) and (min-height: 540px) {
+  .shelf {
+    position: relative;
+    min-height: 24rem;
+    overflow: clip;
+    container-type: size;
+  }
+
+  .book {
+    --spine: clamp(42px, 3.7cqw, 84px);
+    --room: calc(100cqw - 11 * var(--spine));
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: grid;
+    grid-template-columns: var(--spine) var(--room);
+    transform: translateX(calc(var(--place) * var(--spine) + var(--past) * var(--room)));
+    transition: transform var(--slide);
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--place) * 45ms);
+  }
+
+  .book h2 button {
+    padding: 1.1rem 0 0;
+    font-size: calc(var(--spine) * 0.72);
+    writing-mode: vertical-rl;
+  }
+
+  .book:not(.open) h2 button:hover span {
+    transform: translateY(0.6rem);
+  }
+
+  .inside {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100cqh;
+    visibility: hidden;
+    transition: visibility 0s 0.75s;
+  }
+
+  .open .inside {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* The whole width of the recording always shows. A very wide window loses a little at the bottom instead. */
+  .film {
+    height: min(var(--room) / 1.5, 100cqh - 7rem);
+  }
+
+  .film video {
+    object-position: top;
+  }
+
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.1rem 1.5rem 1.3rem 0;
+  }
+
+  .words p {
+    max-width: 38rem;
+    font-size: clamp(1.0625rem, 1.3cqw, 1.375rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 101%;
+  }
+}
+
+/* Stacked, for phones and short windows. */
+@media (max-width: 899px), (max-height: 539px) {
+  header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.75rem 1.5rem;
+  }
+
+  .shelf {
+    overflow-anchor: none;
+  }
+
+  .book h2 button {
+    height: 3.6rem;
+    padding: 0 1rem;
+    font-size: min(2rem, 8.4vw);
+  }
+
+  .inside {
+    display: none;
+  }
+
+  .open .inside {
+    display: block;
+    animation: unfold 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .film video {
+    height: auto;
+    max-height: 70vh;
+    aspect-ratio: 3 / 2;
+  }
+
+  .words {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 1rem 1.75rem;
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The names, each in the lettering of its own site. */
+.namesake h2 {
+  font-family: "Kalnia Variable", serif;
+  font-weight: 600;
+}
+
+.nonpareil h2 {
+  font-family: "Grenze Gotisch Variable", serif;
+  font-weight: 600;
+}
+
+.nonpareil h2 span {
+  font-size: 1.2em;
+}
+
+.roost h2 {
+  font-family: "Hedvig Letters Serif", serif;
+}
+
+.norrvik h2 {
   font-family: "Mona Sans Variable", sans-serif;
   font-weight: 640;
   font-stretch: 114%;
   letter-spacing: -0.032em;
 }
 
-.pinfold {
-  --wine: #5a1220;
-}
-
-.pinfold .picture {
-  padding: 2.4rem 0 0.6rem;
-}
-
-.pinfold strong {
+.pinfold h2 {
   font-family: "Besley Variable", serif;
   font-weight: 860;
   letter-spacing: -0.028em;
 }
 
-.swayne {
-  --storm: #1f403b;
-  --gold: #e3a41c;
-}
-
-.bare {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 0.6;
-  stroke-dasharray: 2.4 2;
-}
-
-.swayne strong {
+.swayne h2 {
   font-family: "Big Shoulders Variable", Impact, sans-serif;
-  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
   font-weight: 800;
-  line-height: 0.9;
 }
 
-.pellam strong {
+.swayne h2 span {
+  font-size: 1.18em;
+}
+
+.pellam h2 {
   font-family: "National Park Variable", sans-serif;
   font-weight: 720;
   letter-spacing: -0.022em;
 }
 
-.skerry-line strong {
-  font-family: "Familjen Grotesk Variable", sans-serif;
-  letter-spacing: -0.03em;
-}
-
-.cone-nine strong {
+.cone-nine h2 {
   font-family: "Young Serif", serif;
-  font-weight: 400;
 }
 
-.loose-strings strong {
+.loose-strings h2 {
   font-family: "Anybody Variable", sans-serif;
   font-weight: 900;
   font-stretch: 118%;
 }
 
-.dry-bunting strong {
+.skerry-line h2 {
+  font-family: "Familjen Grotesk Variable", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.dry-bunting h2 {
   font-family: "Gabarito Variable", sans-serif;
   font-weight: 900;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
-.dry-bunting .words {
-  background: #2c7a4f;
-  color: #fff;
-}
-
-footer {
-  padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 3.5rem;
-}
-
-footer p {
-  max-width: 40rem;
-}
-
-@media (max-width: 799px) {
-  header,
-  main {
-    grid-template-columns: 1fr;
-  }
-
-  .picture,
-  .norrvik .picture,
-  .pellam .picture {
-    height: 62vw;
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .book,
+  .book h2 span,
+  .open .inside,
+  .inside {
+    transition: none;
+    animation: none;
   }
 }

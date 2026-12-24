@@ -1,12 +1,24 @@
 # react-motion-sites
 
-Eight websites in React, each designed around one idea for how it moves.
+Eleven websites in React, each designed around one idea for how it moves.
 
 **See them live: https://haider-malik-dev.github.io/react-motion-sites/**
 
-The businesses are invented, and every page says so in its footer. There are no photographs, stock
-illustrations or downloaded 3D models: the gear, the lens, the tower, the lock, the chart, the pot, the puppet and
-the rain are all drawn in code.
+[![The gallery: eleven coloured spines with a site's name on each, and one of them open](public/previews/gallery.jpg)](https://haider-malik-dev.github.io/react-motion-sites/)
+
+The names are invented, and every site says so. There are no photographs, stock illustrations or downloaded
+3D models: the flowers, the birds, the ink, the gear, the lens, the tower, the lock, the chart, the pot, the puppet
+and the rain are all drawn in code.
+
+Three of them fill the screen and are there to be played with:
+
+| | |
+|---|---|
+| [![An orange flower growing through the name Oscar](public/previews/namesake.jpg)](https://haider-malik-dev.github.io/react-motion-sites/namesake/) | **[Namesake](https://haider-malik-dev.github.io/react-motion-sites/namesake/)**, a flower for every name. Type a name and its flower opens in real-time 3D. The letters decide the petals, the shape and the colours, so the same name always grows the same flower. Up to twelve names make a bunch, which you can save as a picture or send as a link. |
+| [![Thousands of birds spelling hello over a lake at sunset](public/previews/roost.jpg)](https://haider-malik-dev.github.io/react-motion-sites/roost/) | **[Roost](https://haider-malik-dev.github.io/react-motion-sites/roost/)**, ten thousand starlings at sunset. Each bird steers by the seven nearest to it, and the shapes come out of that. They scatter from your pointer, fly into the letters of any word you type, and go down into the reeds when the sun has set. The sound is made in the browser too. |
+| [![The word Nonpareil in marbled ink, with a line dragged through it](public/previews/nonpareil.jpg)](https://haider-malik-dev.github.io/react-motion-sites/nonpareil/) | **[Nonpareil](https://haider-malik-dev.github.io/react-motion-sites/nonpareil/)**, a tray of marbling ink. Drop ink, drag a stylus or a comb through it, or watch one of four old patterns being made. Then lay the paper on it and keep the print. |
+
+The other eight are for invented businesses:
 
 | | |
 |---|---|
@@ -26,6 +38,10 @@ without a browser.
 
 | Site | File | What it works out |
 |---|---|---|
+| Namesake | [`flower.ts`](src/sites/namesake/flower.ts) | A flower from the letters of a name, and where every petal is as it opens |
+| Roost | [`flock.ts`](src/sites/roost/flock.ts) | Where each of 10,000 birds flies next, thirty times a second, or twenty on a slow computer |
+| Roost | [`sky.ts`](src/sites/roost/sky.ts) | The colours of the sky from an hour before sunset to an hour after |
+| Nonpareil | [`ink.ts`](src/sites/nonpareil/ink.ts) | How drops, styluses and combs move ink without squeezing it, so every blob keeps its area |
 | Norrvik | [`gear.ts`](src/sites/norrvik/gear.ts) | The shape of every tooth, and where the cup is at any motor angle as it bends |
 | Norrvik | [`arm.ts`](src/sites/norrvik/arm.ts) | Joint angles that carry the load from one spot to the other |
 | Norrvik | [`story.ts`](src/sites/norrvik/story.ts) | One camera shot per section, and the moves between them |
@@ -44,21 +60,28 @@ without a browser.
 GSAP runs the timelines and ScrollTrigger ties six of the sites to the scroll position. Changing values go
 straight to the SVG or the 3D scene through refs, so React does not re-render on every frame.
 
-Norrvik, Pellam, Swayne and Pinfold are drawn with Three.js, and every part is built from numbers when the page
+Namesake and Roost are drawn with Three.js. Nonpareil keeps every blob of ink as an outline, which is what gets
+printed, and a small WebGL shader shows the drag while your hand is moving. The outlines catch up when you let go.
+
+Norrvik, Pellam, Swayne and Pinfold are drawn with Three.js as well, and every part is built from numbers when the page
 loads. Each has one camera shot per section, and scrolling moves between them. In Norrvik the cup bends in a vertex
 shader that does the same sum as `gear.ts`, and in Pellam a shader draws every light in the harbour as the exact disc
 that lens would make of it. The 3D code loads after the text, draws nothing while nothing moves, and lowers its
 resolution on a computer that cannot keep up.
 
+The clips in the gallery are recordings of the sites themselves. Only the one you open is played.
+
 ## Accessibility
 
 - With reduced motion switched on, nothing moves by itself. The 3D scenes, the ferry and the kiln step from one
-  stop to the next, the letters hang still and the rain is a single frame.
-- Everything works from the keyboard. Dragging a letter is a bonus, and there is a button that shakes them.
+  stop to the next, flowers and patterns appear finished, the flock and the letters hang still, the rain is a single
+  frame, and the clips in the gallery wait for you to press Play.
+- Everything works from the keyboard, the ink tray included: arrow keys move the stylus, Shift with an arrow drags it
+  and Space lets a drop fall. Dragging a letter is a bonus, and there is a button that shakes them.
 - Cone Nine switches between black and white text as the kiln heats up. A test checks every degree from 20
   to 1,280 for a contrast of at least 4.5 to 1.
-- The rain, the motor, the lens and the tower each have a stop button.
-- Without WebGL, the four 3D sites show a flat drawing instead, made from the same numbers.
+- The rain, the motor, the lens, the tower, the flock and the clips each have a stop button.
+- Without WebGL, the 3D sites show a flat drawing instead, made from the same numbers. Roost and Nonpareil still work.
 
 ## Run it
 
@@ -75,16 +98,18 @@ Every push to `main` runs the tests, builds the sites and publishes them to GitH
 
 ## What the tests cover
 
-They check things that would be easy to get wrong and hard to notice: that the gear's teeth never cut into each
+They check things that would be easy to get wrong and hard to notice: that capitals and stray spaces never change a
+name's flower, that each bird really has found its seven nearest neighbours, that ink keeps its area to within 2%
+when a stylus or a comb is dragged through it, that the gear's teeth never cut into each
 other at any ratio or motor angle, that the robot arm never puts its load through the floor, that six pieces of glass
 bring light to a spot over ten times smaller than one can, that the ball cuts the sway of its tower by about
-half in a storm, that a key with one wrong cut never opens the lock, that the ferry never touches a coastline, that journey times quoted in the text match the timetable, that no puppet has a foot through the
-floor, that the price is always lower than the payout, and that a damaged link still opens a sensible page.
+half in a storm, that a key with one wrong cut never opens the lock, that the ferry never touches a coastline, that
+journey times quoted in the text match the timetable, that no puppet has a foot through the floor, that the price is always lower than the payout, and that a damaged link still opens a sensible page.
 
 ## Licences
 
 The code is [MIT](LICENSE). [Three.js](https://github.com/mrdoob/three.js) is MIT too, and
 [GSAP](https://gsap.com/standard-license) has its own free licence. The typefaces are Mona Sans, National
-Park, Big Shoulders, Libre Franklin, Besley, Familjen Grotesk, Young Serif, Instrument Sans, Anybody, Gabarito and
-Archivo, all under the SIL Open Font License and
-served from the site itself.
+Park, Big Shoulders, Libre Franklin, Besley, Familjen Grotesk, Young Serif, Instrument Sans, Anybody, Gabarito,
+Archivo, Kalnia, Hedvig Letters Serif, Grenze and Grenze Gotisch, all under the SIL Open Font License and served from
+the site itself.
