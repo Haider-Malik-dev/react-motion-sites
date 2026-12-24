@@ -1,0 +1,319 @@
+:root {
+  --room: #c9cec4;
+  --deep: #26443d;
+  --flame: #d9541e;
+}
+
+body {
+  background: var(--room);
+  color: #000;
+  font: 400 1.125rem/1.55 "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.reading {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 4px;
+}
+
+/* The kiln fills the window and stays there. The words pass in front of it. */
+.firing {
+  --wall: var(--room);
+  --ink: #000;
+  position: relative;
+  background: var(--wall);
+  color: var(--ink);
+}
+
+.kiln {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+}
+
+.reading {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3.5rem);
+  top: 1.2vh;
+  font-size: clamp(5.5rem, 20vw, 21rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reading small {
+  font-size: 0.2em;
+  letter-spacing: 0;
+  vertical-align: 2.3em;
+}
+
+.chamber {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(62vw, 104svh);
+  height: auto;
+  overflow: visible;
+}
+
+.batt {
+  fill: var(--ink);
+  fill-opacity: 0.55;
+}
+
+/* Seen as they are through a spyhole, dark against the glow. */
+.cone {
+  fill: var(--ink);
+  fill-opacity: 0.82;
+}
+
+.chamber text {
+  fill: var(--ink);
+  font: 400 20px "Young Serif", Georgia, serif;
+  text-anchor: middle;
+}
+
+.in-kiln {
+  --body: #f3ece0;
+  --rim: #f3ece0;
+  --pool: #fffaf0;
+}
+
+.rings {
+  fill: none;
+  stroke: #000;
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+}
+
+.mouth {
+  fill: #000;
+  fill-opacity: 0.55;
+}
+
+.shine {
+  fill: #fff;
+  fill-opacity: 0.7;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: min(25rem, 36vw);
+  min-height: 100svh;
+  margin-left: clamp(1rem, 4vw, 3.5rem);
+  padding-bottom: 11vh;
+}
+
+.stage h2 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.02;
+}
+
+.opening h1 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.brand {
+  position: absolute;
+  top: 1.6rem;
+  font-size: 1.5rem;
+}
+
+.glazing {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(4rem, 14vh, 9rem) clamp(1rem, 4vw, 3.5rem);
+  background: var(--room);
+}
+
+.shelf svg {
+  display: block;
+  width: 100%;
+  max-height: 78svh;
+}
+
+.shadow {
+  fill: #000;
+  fill-opacity: 0.22;
+}
+
+.finished .clay {
+  fill: #b98d6c;
+}
+
+.finished .shine {
+  opacity: 0.8;
+}
+
+.finished stop {
+  transition: stop-color 0.45s ease-out;
+}
+
+.glazing h2,
+.dates h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.glazing p {
+  max-width: 32rem;
+}
+
+.glazing fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2rem 0 1.25rem;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A test tile: glaze thins to its rim colour along the top edge. */
+.dip {
+  width: 4.75rem;
+  height: 6.25rem;
+  border-top: 0.55rem solid;
+  border-bottom: 1.1rem solid #b98d6c;
+  border-radius: 0.3rem 0.3rem 0 0;
+  transition: translate 0.25s ease-out;
+}
+
+.swatch:hover .dip {
+  translate: 0 -0.25rem;
+}
+
+.swatch input:checked + .dip {
+  translate: 0 -0.75rem;
+  box-shadow: 0 0.75rem 0 -0.35rem #000;
+}
+
+.swatch input:focus-visible + .dip {
+  outline: 3px solid var(--deep);
+  outline-offset: 4px;
+}
+
+.glaze-note {
+  min-height: 4.7em;
+}
+
+.dates {
+  position: relative;
+  padding: clamp(4rem, 12vh, 8rem) clamp(1rem, 4vw, 3.5rem);
+  background: var(--deep);
+  color: #fff;
+}
+
+.dates ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.dates h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.dates p {
+  max-width: 24rem;
+}
+
+footer {
+  position: relative;
+  padding: 2rem clamp(1rem, 4vw, 3.5rem);
+  background: var(--room);
+}
+
+@media (max-width: 799px), (max-aspect-ratio: 1 / 1) {
+  /* Pot in the upper half, words underneath. */
+  .reading {
+    right: auto;
+    left: 1rem;
+    top: 3.6rem;
+    font-size: 27vw;
+  }
+
+  .chamber {
+    bottom: 38svh;
+    width: 100vw;
+    max-height: 40svh;
+  }
+
+  .stage {
+    width: auto;
+    margin-right: 1rem;
+    justify-content: flex-start;
+    padding: calc(62svh + 3.6rem) 0 0;
+  }
+
+  .stage,
+  .opening {
+    gap: 0.6rem;
+  }
+
+  .brand {
+    top: 1.1rem;
+  }
+
+  .glazing {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf svg {
+    max-height: 48svh;
+  }
+
+  .swatch .dip {
+    width: 4rem;
+    height: 5.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finished stop,
+  .dip {
+    transition: none;
+  }
+}
