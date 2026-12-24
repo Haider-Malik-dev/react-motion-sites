@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { bendPoint, clearance, contactPath, cupAngle, cupTeeth, gear, ovalness, RATIOS, ringTeeth } from "../src/sites/norrvik/gear";
 import { billet, COLUMN, CYCLE, ELBOW, FLOOR, links, moment, TOOL } from "../src/sites/norrvik/arm";
 import { advice, DEFAULTS, fromSearch, highestRatio, LIMITS, MOTOR_LIMIT, size, toSearch } from "../src/sites/norrvik/joint";
-import { atFor, SECTIONS, shotAt, SHOTS, textOpacity } from "../src/sites/norrvik/story";
+import { atFor, textOpacity } from "../src/shared/story";
+import { SECTIONS, shotAt, SHOTS } from "../src/sites/norrvik/story";
 
 const TAU = Math.PI * 2;
 

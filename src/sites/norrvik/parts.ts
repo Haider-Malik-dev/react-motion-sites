@@ -9,7 +9,6 @@ import {
   ExtrudeGeometry,
   Group,
   InstancedMesh,
-  LatheGeometry,
   Matrix4,
   Mesh,
   MeshPhysicalMaterial,
@@ -17,14 +16,12 @@ import {
   Path,
   Shape,
   SphereGeometry,
-  Vector2,
 } from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { circle, crisp, drum, fillet, path, TAU, type Turn, turned } from "../../shared/lathe";
 import { billet, COLUMN, ELBOW, FLOOR, links, type Moment, TOOL } from "./arm";
 import { ballCircle, cupAngle, cupRoot, cupTeeth, gear, plugRadius, type Point, ringTeeth, wallInside } from "./gear";
 
 const DYE = new Color("#1b3fb8");
-const TAU = Math.PI * 2;
 
 const steel = (colour: string, roughness: number, metalness = 1) =>
   new MeshStandardMaterial({ color: colour, roughness, metalness });
@@ -32,47 +29,6 @@ const steel = (colour: string, roughness: number, metalness = 1) =>
 /** Metal finished on a lathe: the fine rings left by the tool stretch its highlights. */
 const latheSteel = (colour: string, roughness: number) =>
   new MeshPhysicalMaterial({ color: colour, roughness, metalness: 1, anisotropy: 0.75 });
-
-type Turn = [r: number, z: number][];
-
-/** Turns a profile round the z axis, like a lathe. Each run is smooth; edges between runs stay sharp. */
-function turned(runs: Turn[], segments = 128): BufferGeometry {
-  const pieces = runs.map((run) => new LatheGeometry(run.map(([r, z]) => new Vector2(Math.max(r, 1e-4), z)), segments));
-  const whole = mergeGeometries(pieces)!;
-  pieces.forEach((piece) => piece.dispose());
-  return whole.rotateX(Math.PI / 2);
-}
-
-/** Every straight line of a profile as its own run, so all its edges are crisp. */
-const crisp = (profile: Turn): Turn[] => profile.slice(1).map((point, i) => [profile[i]!, point]);
-
-/** A quarter circle for rounding an edge, from angle `a` to `b`. */
-const fillet = (r: number, z: number, size: number, a: number, b: number): Turn =>
-  Array.from({ length: 9 }, (_, i) => {
-    const at = a + ((b - a) * i) / 8;
-    return [r + size * Math.cos(at), z + size * Math.sin(at)];
-  });
-
-/** A closed cylinder with rounded ends, from z = a to z = b. */
-const drum = (r: number, a: number, b: number, round = 0.12, segments = 64) =>
-  turned(
-    [
-      [[0, a], [r - round, a]],
-      fillet(r - round, a + round, round, -Math.PI / 2, 0),
-      [[r, a + round], [r, b - round]],
-      fillet(r - round, b - round, round, 0, Math.PI / 2),
-      [[r - round, b], [0, b]],
-    ],
-    segments,
-  );
-
-const path = <T extends Path>(into: T, points: Point[]): T => {
-  into.setFromPoints(points.map(([x, y]) => new Vector2(x, y)));
-  return into;
-};
-
-const circle = (r: number, count = 180, x = 0, y = 0): Point[] =>
-  Array.from({ length: count }, (_, i) => [x + r * Math.cos((i / count) * TAU), y + r * Math.sin((i / count) * TAU)]);
 
 type Bend = { bend: { value: number }; motor: { value: number }; dye: { value: number } };
 
@@ -474,14 +430,4 @@ export function makeArm(): Arm {
   setReach(reachNow);
   setLoad(5);
   return { root, setReach, setLoad, pose, load };
-}
-
-/** Frees the graphics memory of everything under a group. */
-export function discard(group: Group) {
-  group.traverse((object) => {
-    if (!(object instanceof Mesh)) return;
-    object.geometry.dispose();
-    (object.material as MeshStandardMaterial).dispose();
-    if (object instanceof InstancedMesh) object.dispose();
-  });
 }

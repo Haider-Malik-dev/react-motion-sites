@@ -2,21 +2,14 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { atFor, frameFor, smooth, type Span, textOpacity, WIDE } from "../../shared/story";
 import { REDUCED_MOTION, useMedia } from "../../shared/useMedia";
 import { FlatGear } from "./FlatGear";
 import { type Joint, size } from "./joint";
-import type { Frame, Mark, Stage } from "./stage";
-import { atFor, SECTIONS, type Shot, shotAt, smooth, type Span, textOpacity } from "./story";
+import type { Mark, Stage } from "./stage";
+import { SECTIONS, type Shot, shotAt } from "./story";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-export const WIDE = "(min-width: 900px), (min-aspect-ratio: 5/4)";
-
-/** Where the drive sits: beside the text on a wide screen, above it on a phone, and below the menu on both. */
-function frameFor(wide: boolean, height: number): Frame {
-  const y = Math.min(0.3, Math.max(0.11, 66 / height));
-  return wide ? { x: 0.43, y, w: 0.54, h: 0.93 - y } : { x: 0.05, y, w: 0.9, h: 0.96 - y };
-}
 
 const PARTS: { mark: Mark; name: string }[] = [
   { mark: "plug", name: "Plug" },

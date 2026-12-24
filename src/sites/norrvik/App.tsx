@@ -1,41 +1,17 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ConceptNote } from "../../shared/ConceptNote";
-import { REDUCED_MOTION } from "../../shared/useMedia";
+import { goTo, Jump, less, useFirstJump } from "../../shared/Jump";
+import { useHeadline } from "../../shared/useHeadline";
 import { gear, ovalness, type Ratio, RATIOS } from "./gear";
 import { fromSearch, type Joint, toSearch } from "./joint";
 import { Mesh } from "./Mesh";
 import { type Place, Scene } from "./Scene";
 import { RatioPicker, Sizer } from "./Sizer";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
-
-const less = () => window.matchMedia(REDUCED_MOTION).matches;
-
-/** Scrolls to a section and moves focus there, so the keyboard carries on from the same place. */
-function goTo(id: string) {
-  const section = document.getElementById(id);
-  if (!section) return;
-  section.scrollIntoView({ behavior: less() ? "auto" : "smooth" });
-  section.querySelector<HTMLElement>("h1, h2")?.focus({ preventScroll: true });
-}
-
-function Jump({ to, className, children }: { to: string; className?: string; children: ReactNode }) {
-  const go = (event: MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    window.history.pushState(null, "", `${window.location.search}#${to}`);
-    goTo(to);
-  };
-  return (
-    <a href={`#${to}`} className={className} onClick={go}>
-      {children}
-    </a>
-  );
-}
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function Wordmark() {
   return (
@@ -85,11 +61,7 @@ export function App() {
     if (cupTurns.current) cupTurns.current.textContent = Math.abs(cup).toFixed(2);
   }, []);
 
-  // The browser looks for #size before React has drawn it, so follow the link again from here.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
+  useFirstJump();
 
   const touched = useRef(false);
   useEffect(() => {
@@ -115,34 +87,8 @@ export function App() {
     { scope: page },
   );
 
-  // The headline rises line by line while the drive comes together.
-  useGSAP(
-    () => {
-      if (less()) return;
-      let gone = false;
-      const title = page.current!.querySelector("h1")!;
-      const rest = page.current!.querySelectorAll("#start .text > :not(h1)");
-      gsap.set([title, rest], { autoAlpha: 0 });
-      void document.fonts.ready.then(() => {
-        if (gone) return;
-        SplitText.create(title, {
-          type: "lines",
-          mask: "lines",
-          linesClass: "line",
-          autoSplit: true,
-          onSplit: (split) => {
-            gsap.set(title, { autoAlpha: 1 });
-            return gsap.from(split.lines, { yPercent: 110, duration: 1.25, stagger: 0.12, ease: "power4.out", delay: 0.15 });
-          },
-        });
-        gsap.to(rest, { autoAlpha: 1, duration: 0.9, delay: 0.95, stagger: 0.12, ease: "power1.out" });
-      });
-      return () => {
-        gone = true;
-      };
-    },
-    { scope: page },
-  );
+  // The headline arrives while the drive comes together.
+  useHeadline(page);
 
   return (
     <div ref={page}>

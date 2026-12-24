@@ -1,3 +1,5 @@
+import { clamp01, mix, smooth, zoomed } from "../../shared/story";
+
 /** The page is one shot per section. Scrolling moves the camera, and the drive, from one to the next. */
 
 export const SECTIONS = ["start", "plug", "cup", "ring", "teeth", "arm", "size"] as const;
@@ -39,13 +41,6 @@ export const SHOTS: Record<Section, Shot> = {
   size: { ...closed, target: [7.2, -1.5, -1], round: 9, up: 5, fit: [21.5, 14.5], dye: 1, flood: 1, fitted: 1, hold: 1, speed: 0 },
 };
 
-export const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
-export const smooth = (from: number, to: number, t: number) => {
-  const x = clamp01((t - from) / (to - from));
-  return x * x * (3 - 2 * x);
-};
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-
 /** `at` is 0 on the first section, 1 on the second, and so on. */
 export function shotAt(at: number): Shot {
   const last = SECTIONS.length - 1;
@@ -61,7 +56,7 @@ export function shotAt(at: number): Shot {
     round: mix(from.round, to.round, t),
     up: mix(from.up, to.up, t),
     // In proportion rather than in a straight line, so zooming out looks even.
-    fit: [0, 1].map((k) => from.fit[k]! * (to.fit[k]! / from.fit[k]!) ** t) as Shot["fit"],
+    fit: [0, 1].map((k) => zoomed(from.fit[k]!, to.fit[k]!, t)) as Shot["fit"],
     apart: mix(from.apart, to.apart, t),
     dye: mix(from.dye, to.dye, smooth(0.4, 1, raw)),
     loupe: mix(from.loupe, to.loupe, to.loupe > from.loupe ? smooth(0.4, 1, raw) : smooth(0.12, 0.66, raw)),
@@ -70,24 +65,4 @@ export function shotAt(at: number): Shot {
     hold: mix(from.hold, to.hold, t),
     speed: mix(from.speed, to.speed, t),
   };
-}
-
-/** Text fades out before the next text arrives, so two never overlap. */
-export function textOpacity(at: number, section: number): number {
-  return 1 - smooth(0.05, 0.24, Math.abs(at - section));
-}
-
-export type Span = { top: number; height: number };
-
-/**
- * Turns the scroll position into `at`. A section holds still while it fills the window, and the move
- * to the next one takes the height of one window.
- */
-export function atFor(scroll: number, view: number, spans: Span[]): number {
-  let at = 0;
-  for (let i = 1; i < spans.length; i++) {
-    const arrives = spans[i]!.top;
-    at += clamp01((scroll - (arrives - view)) / view);
-  }
-  return at;
 }

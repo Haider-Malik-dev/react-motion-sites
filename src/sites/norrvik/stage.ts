@@ -19,14 +19,13 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { discard } from "../../shared/lathe";
+import type { Frame } from "../../shared/story";
 import { FLOOR, links, moment, TOOL } from "./arm";
 import { cupAngle, gear } from "./gear";
 import type { Joint } from "./joint";
-import { type Arm, type Drive, discard, makeArm, makeDrive } from "./parts";
+import { type Arm, type Drive, makeArm, makeDrive } from "./parts";
 import type { Shot } from "./story";
-
-/** The part of the canvas the subject should sit in, as fractions of its width and height. */
-export type Frame = { x: number; y: number; w: number; h: number };
 
 export type View = {
   shot: Shot;
